@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Go to Home</a></li> <!-- Link to go back to the home page -->
+        </ul>
+    </nav>
+
+    <h2>Form</h2>
+
+    <form id="myForm" action="/submit" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br><br>
+
+        <label for="gender">Gender:</label>
+        <input type="radio" name="gender" value="Male" required> Male
+        <input type="radio" name="gender" value="Female" required> Female
+        <input type="radio" name="gender" value="Other" required> Other
+        <br><br>
+
+        <label for="birth"> Had Birth in 2024:</label>
+        <input type="radio" name="birth" value="Had birth" required> Had birth
+        <input type="radio" name="birth" value="Didn’t have birth" required> Didn’t have birth
+        <br><br>
+
+        <label for="population"> Population in 2024 over 5.4 million:</label>
+       <select id="population" name="population" required>
+	   <option value="">Select yes or no</option>
+	   <option value="Y">Yes</option>
+	   <option value="N">No</option>
+	   </select><br><br>
+
+        <label for="death">Guess deaths occured in 2024:</label>
+		<input type="text" name="death" required>
+		<br><br>
+
+		<button type="submit">Submit</button>
+    </form>
+  
+   
+    <h2>Submitted Data</h2>
+    <table id="display" border="1" style="width: 100%; margin-top: 20px;">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>Birth</th>
+            <th>Population Guess</th>
+        </tr>
+        {% for row in data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
