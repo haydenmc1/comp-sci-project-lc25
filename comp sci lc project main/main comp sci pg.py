@@ -79,15 +79,29 @@ def deaths_charts():
 def brief():
     return render_template("brief.html")
 
-@app.route('/form1')
-def form1():
-    return render_template("form1.html")
+@app.route('/form')
+def form():
+    if request.method == 'POST':
+        # Get form data
+        name = request.form.get["name"]
+        email = request.form.get["email"]
+        gender = request.form.get["gender"]
+        birth = request.form.get["birth"]
+        population = request.form.get["population"]
+        death = request.form.get["death"]
 
+        # Append data to list
+        data.append({
+            "name": name,
+            "email": email,
+            "gender": gender,
+            "birth": birth,
+            "population": population,
+            "death": death
+        })
+        data.append(new_entry)  # Store in list
 
+    return render_template("form.html")
 
-
-
-
-
-app.run(host='0.0.0.0', port=6001, debug=False)
+app.run(host='0.0.0.0', port=6001, debug=True)
 
