@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    <h1>Form </h1>
+	<div class="container">
+
+    <nav>
+        <ul>
+            <li><a href="/">Go To Home</a></li>
+        </ul>
+    </nav>
+
+    <form method="POST">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="gender">Gender:</label><br>
+        <input type="radio" id="male" name="gender" value="male" required>
+		<label for="male">Male</label><br>
+		<input type="radio" id="female" name="gender" value="female" required>
+		<label for="female">Female</label><br>
+		<input type="radio" id="other" name="gender" value="other" required>
+		<label for="other">Other</label><br>
+        <br>
+
+        <label for="birth">Had Birth in 2024:</label><br>
+        <input type="radio" id="Did" name="birth" value="Did" required>
+		<label for="Did">Did have brith</label><br>
+		<input type="radio" id="Didnt" name="birth" value="Didnt" required>
+		<label for="Didnt">Didnt have birth</label><br>
+		<br><br>
+
+        <label for="Population">Was the population in 2024 close to 5.4 million:</label>
+        <select id="population" name="population">
+			<option value="select">Select</option> 
+			<option value="true">True</option>
+			<option value="flase">False</option>
+		</select>
+		<br><br>
+		
+        <label for="death">How many Death occured in 2023:</label>
+        <input type="number" id="death" name="death" required><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <h2>Submitted Data</h2>
+    {% if data %}
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Gender</th>
+                <th>Birth Date</th>
+                <th>Population</th>
+                <th>Death Count</th>
+            </tr>
+            {% for entry in data %}
+            <tr>
+                <td>{{ entry.name }}</td>
+                <td>{{ entry.email }}</td>
+                <td>{{ entry.gender }}</td>
+                <td>{{ entry.birth }}</td>
+                <td>{{ entry.population }}</td>
+                <td>{{ entry.death }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No data submitted yet.</p>
+    {% endif %}
+    </table>
+
+</body>
+</html>

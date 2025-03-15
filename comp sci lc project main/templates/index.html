@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comp Science Project</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        header {
+            font-size: 30px;
+            font-weight: bold;
+            background: white;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .content-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            width: 80%;
+            flex-wrap: wrap;
+        }
+
+        .box, .brief-box {
+            background: white;
+            padding: 20px;
+            font-weight: bold;
+            border-radius: 14px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .brief-box {
+            width: 80%;
+            margin-top: 20px;
+        }
+
+        .box a {
+            display: block;
+            color: blue;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .box a:hover {
+            color: darkblue;
+        }
+    </style>
+</head>
+<body>
+
+    <header>My Computer Science Project</header>
+
+    <div class="content-container">
+        <div class="box">
+            <h2>Graphs</h2>
+            <a href="/index2">Population Graph</a>
+            <a href="/births">Births Registered Graph</a>
+            <a href="/deaths">Deaths Registered Graph</a>
+        </div>
+
+        <div class="box">
+            <h2>Charts</h2>
+            <a href="/pop_charts">Population Chart</a>
+            <a href="/births_charts">Births Registered Chart</a>
+            <a href="/deaths_charts">Deaths Registered Chart</a>
+        </div>
+
+        <div class="box">
+            <h2>Form</h2>
+            <a href="/form1">Form</a>
+        </div>
+		
+		<div class="brief-box">
+		     <h2>Brief</h2>
+			 <a href="/breif.html">Brief</a>
+		</div>
+    </div>
+
+</body>
+</html>

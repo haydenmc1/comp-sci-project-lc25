@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    <h1>Form </h1>
+	<div class="container">
+
+    <nav>
+        <ul>
+            <li><a href="/">Go To Home</a></li>
+        </ul>
+    </nav>
+
+
+<input id ="nameIn" placeholder="Name">
+<input id="ageIn" placeholder="Age">
+<button onclick="addData()">
+   Add data to list
+</button>
+<br\>
+<h4>
+   Average Age: <a id="avgDisplay">--</a>
+</h4>
+Output:
+<br\>
+<table id="outDisplay" border>
+   <tr>
+      <th> Name </th><th>Age</th>
+   </tr>
+</table>
+<script>
+var myNames=[];
+var myAges=[];
+var
+nameEle=document.getElementById("nameIn");
+var
+ageEle=documnet.getElementById("ageIn");
+var
+outEle=document.getElementById("outDisplay");
+var
+outAvg=document.getElementById("avgDisplay");
+
+function addData(){
+	myNames.push(nameEle.value);
+	myAges.push(ageEle.value);
+	displayData();
+}
+
+function displayData(){
+	outEle.innerHTML=
+	"<tr><th>Name</th><th>Age</th></tr>";
+	for(var index=0;index{<
+	myNames.length; index+=1){
+	   outEle.innerHTML += "<tr>" +
+	   "<td>"+ myNames[index] +"</td>" +
+	   "<td>"+ myAges[index] +"</td>" +
+	   "</tr>";
+    }
+    calcAverage();
+}
+</script>
+</body>
+</html>
