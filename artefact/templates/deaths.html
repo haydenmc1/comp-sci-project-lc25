@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deaths Graph</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <h1>Deaths Registered Over Time</h1>
+
+    <nav>
+        <ul>
+            <li><a href="/">Go To Home</a></li>
+		</ul>
+    </nav>
+    
+    <div id="graph" width="100%">
+        {{ graph|safe }}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form</title>
+</head>
+<body>
+  <h1>Form</h1>
+  <div class="container">
+    <nav>
+      <ul>
+        <li><a href="/">Go To Home</a></li>
+      </ul>
+    </nav>
+
+    <!-- Using valid form syntax -->
+    <form id="myForm" method="POST">
+      <label for="name">Name:</label>
+      <input type="text" id="nameIn" name="name" required><br><br>
+	  
+      <label for="age">Age:</label>
+      <input type="number" id="ageIn" name="age" required><br><br>
+
+      <label for="email">Email:</label>
+      <input type="email" id="emailIn" name="email" required><br><br>
+
+      <label for="gender">Gender:</label><br>
+      <input type="radio" id="male" name="gender" value="male" required>
+      <label for="male">Male</label><br>
+      <input type="radio" id="female" name="gender" value="female" required>
+      <label for="female">Female</label><br>
+      <input type="radio" id="other" name="gender" value="other" required>
+      <label for="other">Other</label><br>
+      <br>
+
+      <label for="birth">Population Increase in 2024 - Did your family grow in size in 2024?:</label><br>
+      <input type="radio" id="Did" name="birth" value="Yes" required>
+      <label for="Did">Yes</label><br>
+      <input type="radio" id="Didnt" name="birth" value="No" required>
+      <label for="Didnt">No</label><br>
+      <br><br>
+
+      <label for="population">Was the population in Ireland in 2024 close to 5.4 million:</label>
+      <select id="populationSelect" name="population">
+        <option value="select">Select</option> 
+        <option value="true">True</option>
+        <option value="false">False</option>
+      </select>
+      <br><br>
+
+      <button type="button" onclick="addData()">Add data to list</button>
+    </form>
+
+    <br>
+    <h4>
+      Average Age: <a id="avgDisplay">--</a>
+    </h4>
+    Output:
+    <br>
+    <table id="outDisplay" border="1" width="100%">
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>Birth</th>
+        <th>Population</th>
+      </tr>
+    </table>
+
+    <script>
+      // Arrays to hold our data
+      var names = [];
+      var ages = [];
+      var emails = [];
+      var genders = [];
+      var births = [];
+      var populations = [];
+      
+      // Get our input/select elements and output elements
+      var nameInput = document.getElementById("nameIn");
+      var ageInput = document.getElementById("ageIn");
+      var emailInput = document.getElementById("emailIn");
+      var populationSelect = document.getElementById("populationSelect");
+      var outDisplay = document.getElementById("outDisplay");
+      var avgDisplay = document.getElementById("avgDisplay");
+
+      // Retrieve saved data from localStorage if it exists
+      if(localStorage.getItem("names")) {
+        names = JSON.parse(localStorage.getItem("names"));
+      }
+      if(localStorage.getItem("ages")) {
+        ages = JSON.parse(localStorage.getItem("ages"));
+      }
+      if(localStorage.getItem("emails")) {
+        emails = JSON.parse(localStorage.getItem("emails"));
+      }
+      if(localStorage.getItem("genders")) {
+        genders = JSON.parse(localStorage.getItem("genders"));
+      }
+      if(localStorage.getItem("births")) {
+        births = JSON.parse(localStorage.getItem("births"));
+      }
+      if(localStorage.getItem("populations")) {
+        populations = JSON.parse(localStorage.getItem("populations"));
+      }
+
+      // Update localStorage with current arrays
+      function updateStorage() {
+        localStorage.setItem("names", JSON.stringify(names));
+        localStorage.setItem("ages", JSON.stringify(ages));
+        localStorage.setItem("emails", JSON.stringify(emails));
+        localStorage.setItem("genders", JSON.stringify(genders));
+        localStorage.setItem("births", JSON.stringify(births));
+        localStorage.setItem("populations", JSON.stringify(populations));
+      }
+
+      // Calculate average age
+      function calcAverage() {
+        var sum = 0;
+        for (var i = 0; i < ages.length; i++) {
+          sum += parseFloat(ages[i]);
+        }
+        var average = ages.length > 0 ? (sum / ages.length).toFixed(2) : "N/A";
+        return average;
+      }
+
+      // Display the stored data in the table
+      function displayData() {
+        var tableHTML = "<tr><th>Name</th><th>Age</th><th>Email</th><th>Gender</th><th>Birth</th><th>Population</th></tr>";
+        for(var i = 0; i < names.length; i++){
+          tableHTML += "<tr>" +
+                       "<td>" + names[i] + "</td>" +
+                       "<td>" + ages[i] + "</td>" +
+                       "<td>" + emails[i] + "</td>" +
+                       "<td>" + genders[i] + "</td>" +
+                       "<td>" + births[i] + "</td>" +
+                       "<td>" + populations[i] + "</td>" +
+                       "</tr>";
+        }
+        outDisplay.innerHTML = tableHTML;
+        avgDisplay.innerHTML = calcAverage();
+      }
+
+      // Add data from the form to our arrays, update localStorage and the table.
+      function addData(){
+        // Get the selected radio values for gender and birth
+        var gender = document.querySelector('input[name="gender"]:checked').value;
+        var birth = document.querySelector('input[name="birth"]:checked').value;
+        // Get the selected value from the population dropdown
+        var population = populationSelect.value;
+        
+        // Push the values into their respective arrays
+        names.push(nameInput.value);
+        ages.push(ageInput.value);
+        emails.push(emailInput.value);
+        genders.push(gender);
+        births.push(birth);
+        populations.push(population);
+        
+        // Update localStorage
+        updateStorage();
+        
+        // Update the table display
+        displayData();
+        
+        // Reset the form inputs
+        document.getElementById("myForm").reset();
+      }
+
+      // Display any stored data when the page loads
+      displayData();
+    </script>
+  </div>
+</body>
+</html>
